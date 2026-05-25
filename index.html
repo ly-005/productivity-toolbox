@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生活效率工具箱</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=minimalist%20toolbox%20icon%20with%20gradient%20blue%20background%20clean%20modern%20design&image_size=square" alt="工具箱图标" class="logo-icon">
+                    <h1>生活效率工具箱</h1>
+                </div>
+                <p class="subtitle">让每一天都更高效</p>
+            </div>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="nav-btn active" data-tool="todo">
+                <span class="nav-icon">📝</span>
+                <span>待办清单</span>
+            </button>
+            <button class="nav-btn" data-tool="habit">
+                <span class="nav-icon">✅</span>
+                <span>习惯打卡</span>
+            </button>
+            <button class="nav-btn" data-tool="calculator">
+                <span class="nav-icon">🧮</span>
+                <span>计算器</span>
+            </button>
+            <button class="nav-btn" data-tool="converter">
+                <span class="nav-icon">🔄</span>
+                <span>单位换算</span>
+            </button>
+            <button class="nav-btn" data-tool="lottery">
+                <span class="nav-icon">🎲</span>
+                <span>随机抽奖</span>
+            </button>
+        </nav>
+
+        <main class="main-content">
+            <div class="tool-panel active" id="todo-panel">
+                <div class="tool-header">
+                    <h2>📝 待办清单</h2>
+                    <div class="header-actions">
+                        <button class="action-btn" id="export-todo" title="导出数据">📤 导出</button>
+                    </div>
+                </div>
+                <div class="input-section">
+                    <input type="text" id="todo-input" placeholder="输入待办事项..." class="todo-input">
+                    <button id="add-todo" class="add-btn">添加</button>
+                </div>
+                <div class="todo-stats">
+                    <span>总数: <strong id="todo-total">0</strong></span>
+                    <span>已完成: <strong id="todo-completed">0</strong></span>
+                    <span>待完成: <strong id="todo-pending">0</strong></span>
+                </div>
+                <div class="todo-filters">
+                    <button class="filter-btn active" data-filter="all">全部</button>
+                    <button class="filter-btn" data-filter="pending">待完成</button>
+                    <button class="filter-btn" data-filter="completed">已完成</button>
+                </div>
+                <ul id="todo-list" class="todo-list"></ul>
+            </div>
+
+            <div class="tool-panel" id="habit-panel">
+                <div class="tool-header">
+                    <h2>✅ 习惯打卡</h2>
+                    <div class="header-actions">
+                        <button class="action-btn" id="export-habit" title="导出数据">📤 导出</button>
+                    </div>
+                </div>
+                <div class="input-section">
+                    <input type="text" id="habit-input" placeholder="输入习惯名称..." class="habit-input">
+                    <button id="add-habit" class="add-btn">添加习惯</button>
+                </div>
+                <div class="calendar-header">
+                    <button id="prev-month" class="month-btn">◀</button>
+                    <span id="current-month">2024年1月</span>
+                    <button id="next-month" class="month-btn">▶</button>
+                </div>
+                <div id="habit-calendar" class="habit-calendar"></div>
+                <div id="habit-list" class="habit-list"></div>
+            </div>
+
+            <div class="tool-panel" id="calculator-panel">
+                <div class="tool-header">
+                    <h2>🧮 简易计算器</h2>
+                </div>
+                <div class="calculator">
+                    <div class="calc-display">
+                        <div id="calc-history" class="calc-history"></div>
+                        <div id="calc-display" class="calc-display-value">0</div>
+                    </div>
+                    <div class="calc-buttons">
+                        <button class="calc-btn clear" onclick="appendToDisplay('C')">C</button>
+                        <button class="calc-btn operator" onclick="appendToDisplay('(')">()</button>
+                        <button class="calc-btn operator" onclick="appendToDisplay('%')">%</button>
+                        <button class="calc-btn operator" onclick="appendToDisplay('/')">÷</button>
+                        <button class="calc-btn number" onclick="appendToDisplay('7')">7</button>
+                        <button class="calc-btn number" onclick="appendToDisplay('8')">8</button>
+                        <button class="calc-btn number" onclick="appendToDisplay('9')">9</button>
+                        <button class="calc-btn operator" onclick="appendToDisplay('*')">×</button>
+                        <button class="calc-btn number" onclick="appendToDisplay('4')">4</button>
+                        <button class="calc-btn number" onclick="appendToDisplay('5')">5</button>
+                        <button class="calc-btn number" onclick="appendToDisplay('6')">6</button>
+                        <button class="calc-btn operator" onclick="appendToDisplay('-')">−</button>
+                        <button class="calc-btn number" onclick="appendToDisplay('1')">1</button>
+                        <button class="calc-btn number" onclick="appendToDisplay('2')">2</button>
+                        <button class="calc-btn number" onclick="appendToDisplay('3')">3</button>
+                        <button class="calc-btn operator" onclick="appendToDisplay('+')">+</button>
+                        <button class="calc-btn number" onclick="appendToDisplay('0')">0</button>
+                        <button class="calc-btn number" onclick="appendToDisplay('.')">.</button>
+                        <button class="calc-btn operator" onclick="calculate()">=</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-panel" id="converter-panel">
+                <div class="tool-header">
+                    <h2>🔄 单位换算器</h2>
+                </div>
+                <div class="converter-container">
+                    <div class="converter-section">
+                        <label>从:</label>
+                        <select id="from-unit" class="unit-select">
+                            <optgroup label="长度">
+                                <option value="meter">米 (m)</option>
+                                <option value="kilometer">千米 (km)</option>
+                                <option value="centimeter">厘米 (cm)</option>
+                                <option value="inch">英寸 (in)</option>
+                                <option value="foot">英尺 (ft)</option>
+                                <option value="yard">码 (yd)</option>
+                                <option value="mile">英里 (mi)</option>
+                            </optgroup>
+                            <optgroup label="重量">
+                                <option value="kilogram">千克 (kg)</option>
+                                <option value="gram">克 (g)</option>
+                                <option value="pound">磅 (lb)</option>
+                                <option value="ounce">盎司 (oz)</option>
+                            </optgroup>
+                            <optgroup label="温度">
+                                <option value="celsius">摄氏度 (°C)</option>
+                                <option value="fahrenheit">华氏度 (°F)</option>
+                                <option value="kelvin">开尔文 (K)</option>
+                            </optgroup>
+                            <optgroup label="面积">
+                                <option value="square-meter">平方米 (m²)</option>
+                                <option value="square-kilometer">平方千米 (km²)</option>
+                                <option value="hectare">公顷 (ha)</option>
+                                <option value="acre">英亩 (ac)</option>
+                            </optgroup>
+                        </select>
+                        <input type="number" id="input-value" placeholder="输入数值" class="converter-input">
+                    </div>
+                    <button id="swap-units" class="swap-btn">⇄</button>
+                    <div class="converter-section">
+                        <label>到:</label>
+                        <select id="to-unit" class="unit-select">
+                            <optgroup label="长度">
+                                <option value="meter">米 (m)</option>
+                                <option value="kilometer">千米 (km)</option>
+                                <option value="centimeter">厘米 (cm)</option>
+                                <option value="inch">英寸 (in)</option>
+                                <option value="foot">英尺 (ft)</option>
+                                <option value="yard">码 (yd)</option>
+                                <option value="mile">英里 (mi)</option>
+                            </optgroup>
+                            <optgroup label="重量">
+                                <option value="kilogram">千克 (kg)</option>
+                                <option value="gram">克 (g)</option>
+                                <option value="pound">磅 (lb)</option>
+                                <option value="ounce">盎司 (oz)</option>
+                            </optgroup>
+                            <optgroup label="温度">
+                                <option value="celsius">摄氏度 (°C)</option>
+                                <option value="fahrenheit">华氏度 (°F)</option>
+                                <option value="kelvin">开尔文 (K)</option>
+                            </optgroup>
+                            <optgroup label="面积">
+                                <option value="square-meter">平方米 (m²)</option>
+                                <option value="square-kilometer">平方千米 (km²)</option>
+                                <option value="hectare">公顷 (ha)</option>
+                                <option value="acre">英亩 (ac)</option>
+                            </optgroup>
+                        </select>
+                        <input type="text" id="output-value" readonly placeholder="结果" class="converter-output">
+                    </div>
+                </div>
+                <button id="convert-btn" class="convert-btn">转换</button>
+            </div>
+
+            <div class="tool-panel" id="lottery-panel">
+                <div class="tool-header">
+                    <h2>🎲 随机抽奖</h2>
+                </div>
+                <div class="lottery-container">
+                    <div class="lottery-input-section">
+                        <textarea id="lottery-items" placeholder="每行输入一个抽奖选项，例如：&#10;张三&#10;李四&#10;王五" class="lottery-textarea"></textarea>
+                        <button id="add-lottery-item" class="add-btn">添加选项</button>
+                    </div>
+                    <div id="lottery-list" class="lottery-list"></div>
+                    <div class="lottery-actions">
+                        <button id="clear-lottery" class="clear-btn">清空</button>
+                        <button id="start-lottery" class="lottery-btn">开始抽奖</button>
+                    </div>
+                    <div id="lottery-result" class="lottery-result"></div>
+                </div>
+            </div>
+        </main>
+
+        <div id="toast" class="toast"></div>
+        <div id="loading" class="loading">
+            <div class="loading-spinner"></div>
+            <span>加载中...</span>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
